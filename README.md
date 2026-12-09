@@ -105,7 +105,8 @@ python build_release.py
 
 Workflow `.github/workflows/release.yml` собирает пакет на Windows и публикует
 обычный (не prerelease) релиз при добавлении version-тега вида `vMAJOR.MINOR.PATCH`.
-Для `v1.0.0` workflow также запускается после публикации конфигурации в `main`.
+При push в `main` workflow проверяет последний version-тег; для новой публикации
+используйте новый тег версии.
 Ему требуется включённый GitHub Actions; права токена ограничены `contents: write`.
 Пакет собирается заново, тесты запускаются перед публикацией. Для ручной
 публикации приложите те же три файла из `dist\release` к релизу на GitHub.
@@ -128,7 +129,7 @@ pyinstaller k9.spec --clean --noconfirm
 iscc installer.iss
 ```
 
-Inno Setup соберёт `dist\installer\Kevin-Setup-1.0.0.exe`. Модель Ollama и
+Inno Setup соберёт `dist\installer\Kevin-Setup-1.0.1.exe`. Модель Ollama и
 веса Piper в него не включены.
 
 Компилятор Inno Setup 6.7.3 указывает ограничение «Non-commercial use only».
