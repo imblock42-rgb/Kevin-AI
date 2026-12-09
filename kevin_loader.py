@@ -214,7 +214,8 @@ def _archive_member_path(member_name, destination):
             raise ValueError("Архив содержит зарезервированное имя Windows.")
     target = destination.joinpath(*PurePosixPath(relative_name).parts)
     root = destination.resolve()
-    if not target.resolve(strict=False).is_relative_to(root):
+    resolved_target = target.resolve(strict=False)
+    if not resolved_target.is_relative_to(root):
         raise ValueError("Архив содержит путь за пределы папки установки.")
     return target, is_directory
 
@@ -234,7 +235,7 @@ def extract_archive_safely(archive_path, destination):
             if member.flag_bits & 0x1:
                 raise ValueError("Зашифрованные ZIP-архивы не поддерживаются.")
             target, is_directory = _archive_member_path(member.filename, destination)
-            key = str(target.relative_to(root)).casefold()
+            key = str(target.resolve(strict=False).relative_to(root)).casefold()
             if key in seen_paths:
                 raise ValueError("Архив содержит повторяющиеся пути.")
             seen_paths.add(key)
@@ -256,7 +257,7 @@ def extract_archive_safely(archive_path, destination):
             entries.append((member, target, is_directory))
 
         files = {
-            str(target.relative_to(root)).casefold()
+            str(target.resolve(strict=False).relative_to(root)).casefold()
             for _, target, is_directory in entries
             if not is_directory
         }

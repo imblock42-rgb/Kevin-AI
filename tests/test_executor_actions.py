@@ -59,8 +59,9 @@ class ExecutorActionTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         ActionExecutor._open_path({"path": str(executable)})
 
-        startfile.assert_called_once_with(str(document))
-        self.assertIn(str(document), result)
+        resolved_document = str(document.resolve())
+        startfile.assert_called_once_with(resolved_document)
+        self.assertIn(resolved_document, result)
 
     def test_create_directory_is_not_changed_when_confirmation_is_declined(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -87,7 +88,7 @@ class ExecutorActionTests(unittest.TestCase):
                 {"type": "create_directory", "path": str(target)}
             )
             self.assertTrue(target.is_dir())
-            self.assertIn(str(target), result)
+            self.assertIn(str(target.resolve()), result)
 
     def test_file_move_never_overwrites_an_existing_destination(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -158,7 +159,7 @@ class ExecutorActionTests(unittest.TestCase):
             moved = destination_folder / source.name
             self.assertTrue(moved.is_file())
             self.assertFalse(source.exists())
-            self.assertIn(str(moved), result)
+            self.assertIn(str(moved.resolve()), result)
 
     def test_file_delete_uses_recycle_bin_after_confirmation(self):
         with tempfile.TemporaryDirectory() as directory:
