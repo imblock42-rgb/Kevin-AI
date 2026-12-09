@@ -1,0 +1,12 @@
+customtkinter
+pyperclip
+pyautogui
+psutil
+pyttsx3
+piper-tts==1.9.0
+pywin32
+SpeechRecognition
+sounddevice
+scipy
+numpy
+pyinstaller

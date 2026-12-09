@@ -1,0 +1,1076 @@
+{
+  "я дома": {
+    "reply": "Периметр отмечен. Добро пожаловать домой, сэр.",
+    "emotion": "approval",
+    "action": null
+  },
+  "открой вар тандер": {
+    "reply": "Открываю приложение War Thunder, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "war_thunder",
+      "args": []
+    }
+  },
+  "доклад по системе": {
+    "reply": "Собираю показатели системы, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "telemetry"
+    }
+  },
+  "тихий режим": {
+    "reply": "Тихий режим включён. Голосовой вывод отключён, сэр.",
+    "emotion": "sleep",
+    "action": {
+      "type": "mute_voice",
+      "enabled": true
+    }
+  },
+  "открой ютуб": {
+    "reply": "Открываю YouTube, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.youtube.com"
+    }
+  },
+  "открой гугл": {
+    "reply": "Открываю Google, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com"
+    }
+  },
+  "открой яндекс": {
+    "reply": "Открываю Яндекс, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://ya.ru"
+    }
+  },
+  "открой википедию": {
+    "reply": "Открываю Википедию, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://ru.wikipedia.org"
+    }
+  },
+  "открой почту gmail": {
+    "reply": "Открываю Gmail, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://mail.google.com"
+    }
+  },
+  "открой почту яндекс": {
+    "reply": "Открываю Яндекс Почту, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://mail.yandex.ru"
+    }
+  },
+  "открой twitch": {
+    "reply": "Открываю Twitch, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.twitch.tv"
+    }
+  },
+  "открой сайт discord": {
+    "reply": "Открываю сайт Discord, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://discord.com/app"
+    }
+  },
+  "открой telegram web": {
+    "reply": "Открываю Telegram Web, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://web.telegram.org"
+    }
+  },
+  "открой reddit": {
+    "reply": "Открываю Reddit, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.reddit.com"
+    }
+  },
+  "открой github": {
+    "reply": "Открываю GitHub, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://github.com"
+    }
+  },
+  "открой chatgpt": {
+    "reply": "Открываю ChatGPT, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://chatgpt.com"
+    }
+  },
+  "открой spotify": {
+    "reply": "Открываю Spotify, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://open.spotify.com"
+    }
+  },
+  "открой вконтакте": {
+    "reply": "Открываю ВКонтакте, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://vk.com"
+    }
+  },
+  "открой rutube": {
+    "reply": "Открываю RUTUBE, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://rutube.ru"
+    }
+  },
+  "открой steam": {
+    "reply": "Открываю Steam, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://store.steampowered.com"
+    }
+  },
+  "открой сайт war thunder": {
+    "reply": "Открываю сайт War Thunder, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://warthunder.com"
+    }
+  },
+  "открой погоду": {
+    "reply": "Открываю погоду, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://weather.com"
+    }
+  },
+  "открой карты google": {
+    "reply": "Открываю Google Карты, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://maps.google.com"
+    }
+  },
+  "открой переводчик google": {
+    "reply": "Открываю Google Переводчик, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://translate.google.com"
+    }
+  },
+  "открой google drive": {
+    "reply": "Открываю Google Drive, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://drive.google.com"
+    }
+  },
+  "открой google docs": {
+    "reply": "Открываю Google Документы, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://docs.google.com"
+    }
+  },
+  "открой календарь google": {
+    "reply": "Открываю Google Календарь, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://calendar.google.com"
+    }
+  },
+  "открой новости рбк": {
+    "reply": "Открываю новости РБК, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.rbc.ru"
+    }
+  },
+  "открой habr": {
+    "reply": "Открываю Хабр, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://habr.com"
+    }
+  },
+  "открой stack overflow": {
+    "reply": "Открываю Stack Overflow, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://stackoverflow.com"
+    }
+  },
+  "открой кинопоиск": {
+    "reply": "Открываю Кинопоиск, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.kinopoisk.ru"
+    }
+  },
+  "открой youtube music": {
+    "reply": "Открываю YouTube Music, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://music.youtube.com"
+    }
+  },
+  "открой coursera": {
+    "reply": "Открываю Coursera, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.coursera.org"
+    }
+  },
+  "открой hugging face": {
+    "reply": "Открываю Hugging Face, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://huggingface.co"
+    }
+  },
+  "проверь скорость интернета": {
+    "reply": "Открываю Speedtest, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.speedtest.net"
+    }
+  },
+  "проверь скорость загрузки": {
+    "reply": "Открываю Fast.com, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://fast.com"
+    }
+  },
+  "открой карты 2гис": {
+    "reply": "Открываю 2ГИС, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://2gis.ru"
+    }
+  },
+  "открой яндекс карты": {
+    "reply": "Открываю Яндекс Карты, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://yandex.ru/maps"
+    }
+  },
+  "открой outlook почту": {
+    "reply": "Открываю Outlook, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://outlook.live.com"
+    }
+  },
+  "открой proton mail": {
+    "reply": "Открываю Proton Mail, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://mail.proton.me"
+    }
+  },
+  "открой google keep": {
+    "reply": "Открываю Google Keep, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://keep.google.com"
+    }
+  },
+  "открой поддержку microsoft": {
+    "reply": "Открываю поддержку Microsoft, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://support.microsoft.com"
+    }
+  },
+  "открой документацию python": {
+    "reply": "Открываю документацию Python, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://docs.python.org/3"
+    }
+  },
+  "открой документацию mdn": {
+    "reply": "Открываю MDN Web Docs, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://developer.mozilla.org"
+    }
+  },
+  "открой документацию docker": {
+    "reply": "Открываю документацию Docker, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://docs.docker.com"
+    }
+  },
+  "открой gitlab": {
+    "reply": "Открываю GitLab, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://gitlab.com"
+    }
+  },
+  "открой visual studio code": {
+    "reply": "Открываю Visual Studio Code, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://code.visualstudio.com"
+    }
+  },
+  "открой khan academy": {
+    "reply": "Открываю Khan Academy, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.khanacademy.org"
+    }
+  },
+  "открой arxiv": {
+    "reply": "Открываю arXiv, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://arxiv.org"
+    }
+  },
+  "открой новости bbc": {
+    "reply": "Открываю BBC News, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.bbc.com/news"
+    }
+  },
+  "открой сайт nasa": {
+    "reply": "Открываю NASA, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.nasa.gov"
+    }
+  },
+  "открой imdb": {
+    "reply": "Открываю IMDb, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.imdb.com"
+    }
+  },
+  "открой booking": {
+    "reply": "Открываю Booking.com, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.booking.com"
+    }
+  },
+  "открой amazon": {
+    "reply": "Открываю Amazon, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.amazon.com"
+    }
+  },
+  "найди погоду в москве": {
+    "reply": "Ищу «погода в Москве» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BF%D0%BE%D0%B3%D0%BE%D0%B4%D0%B0%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5"
+    }
+  },
+  "найди последние новости": {
+    "reply": "Ищу «последние новости» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8"
+    }
+  },
+  "найди курс доллара": {
+    "reply": "Ищу «курс доллара к рублю» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BA%D1%83%D1%80%D1%81%20%D0%B4%D0%BE%D0%BB%D0%BB%D0%B0%D1%80%D0%B0%20%D0%BA%20%D1%80%D1%83%D0%B1%D0%BB%D1%8E"
+    }
+  },
+  "найди курс евро": {
+    "reply": "Ищу «курс евро к рублю» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BA%D1%83%D1%80%D1%81%20%D0%B5%D0%B2%D1%80%D0%BE%20%D0%BA%20%D1%80%D1%83%D0%B1%D0%BB%D1%8E"
+    }
+  },
+  "найди рецепт борща": {
+    "reply": "Ищу «рецепт борща» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D0%B1%D0%BE%D1%80%D1%89%D0%B0"
+    }
+  },
+  "найди рецепт блинов": {
+    "reply": "Ищу «рецепт блинов» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%20%D0%B1%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2"
+    }
+  },
+  "найди расписание поездов": {
+    "reply": "Ищу «расписание поездов» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%BE%D0%B2"
+    }
+  },
+  "найди расписание автобусов": {
+    "reply": "Ищу «расписание автобусов» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B0%D0%B2%D1%82%D0%BE%D0%B1%D1%83%D1%81%D0%BE%D0%B2"
+    }
+  },
+  "найди отели в москве": {
+    "reply": "Ищу «отели в Москве» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BE%D1%82%D0%B5%D0%BB%D0%B8%20%D0%B2%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B5"
+    }
+  },
+  "найди авиабилеты": {
+    "reply": "Ищу «авиабилеты» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%B0%D0%B2%D0%B8%D0%B0%D0%B1%D0%B8%D0%BB%D0%B5%D1%82%D1%8B"
+    }
+  },
+  "найди цену биткоина": {
+    "reply": "Ищу «цена биткоина» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%86%D0%B5%D0%BD%D0%B0%20%D0%B1%D0%B8%D1%82%D0%BA%D0%BE%D0%B8%D0%BD%D0%B0"
+    }
+  },
+  "найди справку windows 11": {
+    "reply": "Ищу «справка Windows 11» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20Windows%2011"
+    }
+  },
+  "найди документацию python": {
+    "reply": "Ищу «официальная документация Python» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BE%D1%84%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20Python"
+    }
+  },
+  "найди уроки python": {
+    "reply": "Ищу «уроки Python для начинающих» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%83%D1%80%D0%BE%D0%BA%D0%B8%20Python%20%D0%B4%D0%BB%D1%8F%20%D0%BD%D0%B0%D1%87%D0%B8%D0%BD%D0%B0%D1%8E%D1%89%D0%B8%D1%85"
+    }
+  },
+  "найди новости технологий": {
+    "reply": "Ищу «новости технологий» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8%20%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B9"
+    }
+  },
+  "найди расписание кино": {
+    "reply": "Ищу «расписание кинотеатров» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%80%D0%B0%D1%81%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%B8%D0%BD%D0%BE%D1%82%D0%B5%D0%B0%D1%82%D1%80%D0%BE%D0%B2"
+    }
+  },
+  "найди музыку для работы": {
+    "reply": "Ищу «музыка для работы» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B"
+    }
+  },
+  "найди новости спорта": {
+    "reply": "Ищу «новости спорта» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%BD%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D0%B8%20%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B0"
+    }
+  },
+  "найди аптеки рядом": {
+    "reply": "Ищу «аптеки рядом» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D0%B0%D0%BF%D1%82%D0%B5%D0%BA%D0%B8%20%D1%80%D1%8F%D0%B4%D0%BE%D0%BC"
+    }
+  },
+  "найди рестораны рядом": {
+    "reply": "Ищу «рестораны рядом» в браузере, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://www.google.com/search?q=%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%D1%8B%20%D1%80%D1%8F%D0%B4%D0%BE%D0%BC"
+    }
+  },
+  "открой war thunder": {
+    "reply": "Открываю приложение War Thunder, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "war_thunder",
+      "args": []
+    }
+  },
+  "запусти war thunder": {
+    "reply": "Открываю приложение War Thunder, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "war_thunder",
+      "args": []
+    }
+  },
+  "запусти вар тандер": {
+    "reply": "Открываю приложение War Thunder, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "war_thunder",
+      "args": []
+    }
+  },
+  "открой discord": {
+    "reply": "Открываю приложение Discord, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Discord"
+    }
+  },
+  "открой дискорд": {
+    "reply": "Открываю приложение Discord, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Discord"
+    }
+  },
+  "открой приложение дискорд": {
+    "reply": "Открываю приложение Discord, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Discord"
+    }
+  },
+  "запусти discord": {
+    "reply": "Открываю приложение Discord, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Discord"
+    }
+  },
+  "запусти дискорд": {
+    "reply": "Открываю приложение Discord, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Discord"
+    }
+  },
+  "открой приложение discord": {
+    "reply": "Открываю приложение Discord, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Discord"
+    }
+  },
+  "открой telegram": {
+    "reply": "Открываю приложение Telegram, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Telegram"
+    }
+  },
+  "открой телеграм": {
+    "reply": "Открываю приложение Telegram, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Telegram"
+    }
+  },
+  "открой телеграмм": {
+    "reply": "Открываю приложение Telegram, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Telegram"
+    }
+  },
+  "запусти telegram": {
+    "reply": "Открываю приложение Telegram, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Telegram"
+    }
+  },
+  "запусти телеграм": {
+    "reply": "Открываю приложение Telegram, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Telegram"
+    }
+  },
+  "открой приложение telegram": {
+    "reply": "Открываю приложение Telegram, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Telegram"
+    }
+  },
+  "открой zoom": {
+    "reply": "Открываю приложение Zoom, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Zoom"
+    }
+  },
+  "открой зум": {
+    "reply": "Открываю приложение Zoom, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Zoom"
+    }
+  },
+  "запусти zoom": {
+    "reply": "Открываю приложение Zoom, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Zoom"
+    }
+  },
+  "запусти зум": {
+    "reply": "Открываю приложение Zoom, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Zoom"
+    }
+  },
+  "открой сайт zoom": {
+    "reply": "Открываю приложение сайт Zoom, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_url",
+      "url": "https://zoom.us"
+    }
+  },
+  "открой приложение zoom": {
+    "reply": "Открываю приложение Zoom, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Zoom"
+    }
+  },
+  "открой microsoft teams": {
+    "reply": "Открываю приложение Microsoft Teams, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Microsoft Teams"
+    }
+  },
+  "запусти microsoft teams": {
+    "reply": "Открываю приложение Microsoft Teams, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "open_app",
+      "name": "Microsoft Teams"
+    }
+  },
+  "открой visual studio code приложение": {
+    "reply": "Открываю приложение Visual Studio Code, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "code",
+      "args": []
+    }
+  },
+  "запусти steam": {
+    "reply": "Открываю приложение Steam, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "steam://open/main",
+      "args": []
+    }
+  },
+  "запусти spotify": {
+    "reply": "Открываю приложение Spotify, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "spotify",
+      "args": []
+    }
+  },
+  "запусти chrome": {
+    "reply": "Открываю приложение Google Chrome, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "chrome",
+      "args": []
+    }
+  },
+  "запусти блокнот": {
+    "reply": "Открываю приложение Блокнот, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "notepad.exe",
+      "args": []
+    }
+  },
+  "запусти калькулятор": {
+    "reply": "Открываю приложение Калькулятор, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "calc.exe",
+      "args": []
+    }
+  },
+  "запусти проводник": {
+    "reply": "Открываю приложение Проводник, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "explorer.exe",
+      "args": []
+    }
+  },
+  "запусти диспетчер задач": {
+    "reply": "Открываю приложение Диспетчер задач, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "taskmgr.exe",
+      "args": []
+    }
+  },
+  "запусти paint": {
+    "reply": "Открываю приложение Paint, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "mspaint.exe",
+      "args": []
+    }
+  },
+  "запусти экранную клавиатуру": {
+    "reply": "Открываю приложение Экранную клавиатуру, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "osk.exe",
+      "args": []
+    }
+  },
+  "открой панель управления": {
+    "reply": "Открываю приложение Панель управления, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "control.exe",
+      "args": []
+    }
+  },
+  "запусти ножницы": {
+    "reply": "Открываю приложение Ножницы, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "snippingtool.exe",
+      "args": []
+    }
+  },
+  "открой монитор ресурсов": {
+    "reply": "Открываю приложение Монитор ресурсов, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "resmon.exe",
+      "args": []
+    }
+  },
+  "открой монитор производительности": {
+    "reply": "Открываю приложение Монитор производительности, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "perfmon.exe",
+      "args": []
+    }
+  },
+  "открой просмотр событий": {
+    "reply": "Открываю приложение Просмотр событий, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "eventvwr.exe",
+      "args": []
+    }
+  },
+  "открой таблицу символов": {
+    "reply": "Открываю приложение Таблицу символов, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "charmap.exe",
+      "args": []
+    }
+  },
+  "открой диспетчер устройств": {
+    "reply": "Открываю приложение Диспетчер устройств, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "mmc.exe",
+      "args": [
+        "devmgmt.msc"
+      ]
+    }
+  },
+  "открой службы windows": {
+    "reply": "Открываю приложение Службы Windows, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "mmc.exe",
+      "args": [
+        "services.msc"
+      ]
+    }
+  },
+  "открой управление компьютером": {
+    "reply": "Открываю приложение Управление компьютером, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "mmc.exe",
+      "args": [
+        "compmgmt.msc"
+      ]
+    }
+  },
+  "запусти лупу windows": {
+    "reply": "Открываю приложение Экранную лупу, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "launch_app",
+      "target": "magnify.exe",
+      "args": []
+    }
+  },
+  "переключи окно": {
+    "reply": "Переключаю окно, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "alt",
+        "tab"
+      ]
+    }
+  },
+  "покажи рабочий стол": {
+    "reply": "Показываю рабочий стол, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "win",
+        "d"
+      ]
+    }
+  },
+  "открой проводник клавишами": {
+    "reply": "Открываю Проводник, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "win",
+        "e"
+      ]
+    }
+  },
+  "скопируй выделенное": {
+    "reply": "Копирую выделенное, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "ctrl",
+        "c"
+      ]
+    }
+  },
+  "вставь из буфера": {
+    "reply": "Вставляю содержимое буфера, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "ctrl",
+        "v"
+      ]
+    }
+  },
+  "выдели все": {
+    "reply": "Выделяю всё, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "ctrl",
+        "a"
+      ]
+    }
+  },
+  "отмени последнее действие": {
+    "reply": "Отменяю последнее действие, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "ctrl",
+        "z"
+      ]
+    }
+  },
+  "сохрани документ": {
+    "reply": "Сохраняю документ, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "ctrl",
+        "s"
+      ]
+    }
+  },
+  "сделай снимок экрана": {
+    "reply": "Открываю инструмент снимка экрана, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "win",
+        "shift",
+        "s"
+      ]
+    }
+  },
+  "открой диспетчер задач сочетанием": {
+    "reply": "Открываю Диспетчер задач, сэр.",
+    "emotion": "focused",
+    "action": {
+      "type": "hotkey",
+      "keys": [
+        "ctrl",
+        "shift",
+        "esc"
+      ]
+    }
+  }
+}
