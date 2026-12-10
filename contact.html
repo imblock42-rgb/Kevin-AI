@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEVIN AI // CONTACT v1.0.1-beta</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-2: #18181c;
+      --border: #27272a;
+      --neon: #a1a1aa;
+      --neon-bright: #e4e4e7;
+      --neon-glow: rgba(228, 228, 231, 0.14);
+      --text: #f4f4f5;
+      --muted: #8b8b96;
+      --btn-bg: #e4e4e7;
+      --btn-text: #09090b;
+      --header-bg: rgba(9, 9, 11, 0.85);
+      --grid-line: rgba(161, 161, 170, 0.05);
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f4f5;
+      --surface: #ffffff;
+      --surface-2: #ececef;
+      --border: #d4d4d8;
+      --neon: #52525b;
+      --neon-bright: #18181b;
+      --neon-glow: rgba(24, 24, 27, 0.08);
+      --text: #09090b;
+      --muted: #52525b;
+      --btn-bg: #18181b;
+      --btn-text: #f4f4f5;
+      --header-bg: rgba(244, 244, 245, 0.88);
+      --grid-line: rgba(24, 24, 27, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      font-family: "Consolas", "JetBrains Mono", "Courier New", monospace;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--neon-bright);
+      box-shadow: 0 0 12px var(--neon-bright);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(12px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px var(--neon-glow));
+      transition: transform 0.25s ease;
+    }
+
+    .brand-link:hover .logo-mark {
+      transform: scale(1.06);
+    }
+
+    nav.main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav.main-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 7px 12px;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+    }
+
+    nav.main-nav a:hover,
+    nav.main-nav a.active {
+      color: var(--neon-bright);
+      border-color: var(--neon);
+      background: var(--surface);
+      box-shadow: 0 0 14px var(--neon-glow);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 2px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.22s ease;
+    }
+
+    .icon-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--neon-bright);
+      box-shadow: 0 0 12px var(--neon-glow);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn svg,
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      padding: 11px 16px;
+      font-size: 13px;
+      border: 1px solid var(--neon);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .btn:hover {
+      border-color: var(--neon-bright);
+      box-shadow: 0 0 18px var(--neon-glow);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .page-head {
+      padding: 48px 0 24px;
+    }
+
+    .page-card {
+      background: var(--surface);
+      border: 1px solid var(--neon);
+      box-shadow: 0 0 26px var(--neon-glow);
+      border-radius: 2px;
+      padding: 28px;
+    }
+
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      border: 1px solid var(--neon);
+      color: var(--neon-bright);
+      background: var(--surface-2);
+      border-radius: 2px;
+    }
+
+    .voice-wave-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 13px;
+      border: 1px solid var(--neon);
+      background: var(--bg);
+      border-radius: 2px;
+      cursor: pointer;
+    }
+
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 24px;
+    }
+
+    .wave-bar {
+      width: 3px;
+      height: 7px;
+      background: var(--neon-bright);
+      border-radius: 1px;
+      animation: waveIdle 1.2s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.08s);
+    }
+
+    .voice-wave-box.active-wave .wave-bar {
+      animation: waveSpeak 0.55s ease-in-out infinite;
+      animation-delay: calc(var(--i) * 0.05s);
+    }
+
+    @keyframes waveIdle {
+      0%, 100% { height: 6px; opacity: 0.55; }
+      50% { height: 16px; opacity: 1; }
+    }
+
+    @keyframes waveSpeak {
+      0%, 100% { height: 5px; opacity: 0.65; }
+      50% { height: 23px; opacity: 1; }
+    }
+
+    .wave-meta {
+      font-size: 11px;
+      color: var(--neon-bright);
+    }
+
+    h1 {
+      font-size: clamp(26px, 4.2vw, 40px);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 70ch;
+    }
+
+    section.block {
+      padding: 28px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(18px, 2.6vw, 22px);
+      text-transform: uppercase;
+      color: var(--neon-bright);
+    }
+
+    .sec-tag {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .reveal {
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal[data-anim="up"] { transform: translateY(26px); }
+    .reveal[data-anim="left"] { transform: translateX(-26px); }
+    .reveal[data-anim="right"] { transform: translateX(26px); }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 24px;
+      transition: all 0.22s ease;
+    }
+
+    .card:hover {
+      border-color: var(--neon);
+      box-shadow: 0 0 18px var(--neon-glow);
+      transform: translateY(-2px);
+    }
+
+    .card.featured {
+      border-color: var(--neon-bright);
+      box-shadow: 0 0 22px var(--neon-glow);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--neon-bright);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .handle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .handle-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--neon-bright);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--neon-bright);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--neon-bright);
+      box-shadow: 0 0 12px var(--neon-glow);
+    }
+
+    .preview-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--neon-bright);
+      white-space: pre-wrap;
+      min-height: 92px;
+    }
+
+    footer.site-footer {
+      margin-top: 44px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .page-card {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="k9-logo" viewBox="0 0 120 120">
+      <rect x="14" y="14" width="92" height="92" rx="4" fill="#121215" stroke="#8e8e98" stroke-width="5"/>
+      <path d="M36 32 L36 88" stroke="#9a9aa4" stroke-width="13" stroke-linecap="round"/>
+      <path d="M84 32 L46 61 L84 88" stroke="#9a9aa4" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap nav-inner">
+      <a class="brand-link" href="index.html">
+        <svg class="logo-mark"><use href="#k9-logo"></use></svg>
+        <span>KEVIN AI</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="download.html" data-i18n="nav_download">Загрузить</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="contact.html" class="active" data-i18n="nav_contact">Обратная связь</a>
+      </nav>
+
+      <div class="controls">
+        <button class="icon-btn" id="langBtn" type="button" aria-label="Switch Language">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langLabel">EN</span>
+        </button>
+
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch Theme">
+          <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="themeLabel">LIGHT</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <div class="page-card reveal" data-anim="up">
+        <div class="head-row">
+          <div class="pill" data-i18n="ct_badge">ОБРАТНАЯ СВЯЗЬ // ПОЛНЫЕ ВЕРСИИ ПЛАТНЫЕ</div>
+          <div class="voice-wave-box" id="contactWaveBox">
+            <div class="wave-bars" aria-hidden="true">
+              <span class="wave-bar" style="--i:0"></span>
+              <span class="wave-bar" style="--i:1"></span>
+              <span class="wave-bar" style="--i:2"></span>
+              <span class="wave-bar" style="--i:3"></span>
+              <span class="wave-bar" style="--i:4"></span>
+              <span class="wave-bar" style="--i:5"></span>
+              <span class="wave-bar" style="--i:6"></span>
+              <span class="wave-bar" style="--i:7"></span>
+            </div>
+            <div class="wave-meta">COMMS // ONLINE</div>
+          </div>
+        </div>
+
+        <h1 data-i18n="ct_title">Связь с разработчиком Kevin AI</h1>
+        <p class="lead" data-i18n="ct_lead">
+          Версия 1.0.1-beta бесплатна для тестирования. Полноценные версии Kevin AI будут платными — напишите нам в Discord или Telegram, чтобы обсудить полную версию, задать вопрос или отправить отзыв по тесту.
+        </p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head reveal" data-anim="left">
+        <h2 data-i18n="direct_title">Прямые контакты</h2>
+        <span class="sec-tag" data-i18n="direct_sub">DISCORD И TELEGRAM</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card featured reveal" data-anim="left">
+          <h3>DISCORD</h3>
+          <p data-i18n="ds_desc">Связь по поводу полноценной платной версии Kevin AI, тестов 1.0.1-beta и предложений.</p>
+          <div class="handle-box">
+            <span class="handle-val" id="dsHandle">gurbanov_abdutanker</span>
+            <button class="btn btn-primary" type="button" data-copy-target="dsHandle" data-i18n="btn_copy">Копировать</button>
+          </div>
+          <a class="btn" href="download.html" data-i18n="btn_to_dl">Перейти к тестовой загрузке</a>
+        </article>
+
+        <article class="card featured reveal" data-anim="right">
+          <h3>TELEGRAM</h3>
+          <p data-i18n="tg_desc">Быстрая связь по вопросам платного релиза, отзывам о работе загрузчика и офлайн-режима Ollama.</p>
+          <div class="handle-box">
+            <span class="handle-val" id="tgHandle">@progressor</span>
+            <button class="btn btn-primary" type="button" data-copy-target="tgHandle" data-i18n="btn_copy">Копировать</button>
+          </div>
+          <a class="btn" href="https://t.me/progressor" target="_blank" rel="noopener noreferrer" data-i18n="btn_open_tg">Открыть Telegram</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head reveal" data-anim="right">
+        <h2 data-i18n="form_title">Сформировать сообщение для отправки</h2>
+        <span class="sec-tag" data-i18n="form_sub">ТЕСТ 1.0.1-BETA, ПЛАТНАЯ ВЕРСИЯ ИЛИ ОТЗЫВ</span>
+      </div>
+
+      <div class="grid-2">
+        <form class="card reveal form-grid" id="msgForm" data-anim="left">
+          <div class="field">
+            <label for="senderName" data-i18n="lbl_name">Ваше имя или ник</label>
+            <input id="senderName" type="text" placeholder="Например: Алексей" />
+          </div>
+
+          <div class="field">
+            <label for="topicSelect" data-i18n="lbl_topic">Тема обращения</label>
+            <select id="topicSelect">
+              <option value="paid" data-i18n="opt_paid">Полноценная платная версия Kevin AI</option>
+              <option value="beta" data-i18n="opt_beta">Отзыв / баг по тесту 1.0.1-beta</option>
+              <option value="idea" data-i18n="opt_idea">Идея по функциям или загрузчику</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="msgText" data-i18n="lbl_msg">Текст сообщения</label>
+            <textarea id="msgText" rows="4" placeholder="Напишите, что интересует по платной версии или тесту 1.0.1-beta..."></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" type="submit" data-i18n="btn_build">Сформировать текст</button>
+            <button class="btn" type="button" id="copyMsgBtn" data-i18n="btn_copy_msg">Копировать сообщение</button>
+          </div>
+        </form>
+
+        <div class="card reveal" data-anim="right">
+          <h3 data-i18n="prev_title">Готовый текст для Discord / Telegram</h3>
+          <p data-i18n="prev_desc">Скопируйте сформированное сообщение и отправьте на gurbanov_abdutanker (ДС) или @progressor (ТГ).</p>
+          <div class="preview-box" id="msgPreview">Заполните форму слева и нажмите «Сформировать текст».</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>KEVIN AI // v1.0.1-BETA — <span data-i18n="footer_rights">Тестовый релиз и личный помощник</span></div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="download.html" data-i18n="nav_download">Загрузить</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="contact.html" data-i18n="nav_contact">Обратная связь</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      ru: {
+        nav_home: "Главная",
+        nav_download: "Загрузить",
+        nav_about: "О нас",
+        nav_contact: "Обратная связь",
+        ct_badge: "ОБРАТНАЯ СВЯЗЬ // ПОЛНЫЕ ВЕРСИИ ПЛАТНЫЕ",
+        ct_title: "Связь с разработчиком Kevin AI",
+        ct_lead: "Версия 1.0.1-beta бесплатна для тестирования. Полноценные версии Kevin AI будут платными — напишите нам в Discord или Telegram, чтобы обсудить полную версию, задать вопрос или отправить отзыв по тесту.",
+        direct_title: "Прямые контакты",
+        direct_sub: "DISCORD И TELEGRAM",
+        ds_desc: "Связь по поводу полноценной платной версии Kevin AI, тестов 1.0.1-beta и предложений.",
+        tg_desc: "Быстрая связь по вопросам платного релиза, отзывам о работе загрузчика и офлайн-режима Ollama.",
+        btn_copy: "Копировать",
+        btn_to_dl: "Перейти к тестовой загрузке",
+        btn_open_tg: "Открыть Telegram",
+        form_title: "Сформировать сообщение для отправки",
+        form_sub: "ТЕСТ 1.0.1-BETA, ПЛАТНАЯ ВЕРСИЯ ИЛИ ОТЗЫВ",
+        lbl_name: "Ваше имя или ник",
+        lbl_topic: "Тема обращения",
+        opt_paid: "Полноценная платная версия Kevin AI",
+        opt_beta: "Отзыв / баг по тесту 1.0.1-beta",
+        opt_idea: "Идея по функциям или загрузчику",
+        lbl_msg: "Текст сообщения",
+        btn_build: "Сформировать текст",
+        btn_copy_msg: "Копировать сообщение",
+        prev_title: "Готовый текст для Discord / Telegram",
+        prev_desc: "Скопируйте сформированное сообщение и отправьте на gurbanov_abdutanker (ДС) или @progressor (ТГ).",
+        footer_rights: "Тестовый релиз и личный помощник"
+      },
+      en: {
+        nav_home: "Home",
+        nav_download: "Download",
+        nav_about: "About",
+        nav_contact: "Contact",
+        ct_badge: "CONTACT // FULL RELEASES ARE PAID",
+        ct_title: "Contact Kevin AI Developer",
+        ct_lead: "Build 1.0.1-beta is free for testing. Full versions of Kevin AI will be paid — message us on Discord or Telegram for full release details, questions, or beta feedback.",
+        direct_title: "Direct Contacts",
+        direct_sub: "DISCORD & TELEGRAM",
+        ds_desc: "Reach out regarding the paid full version of Kevin AI, 1.0.1-beta testing, and suggestions.",
+        tg_desc: "Direct contact for full release inquiries, loader/Ollama feedback, and bug reports.",
+        btn_copy: "Copy",
+        btn_to_dl: "Go to Test Download",
+        btn_open_tg: "Open Telegram",
+        form_title: "Build a Message to Send",
+        form_sub: "1.0.1-BETA TEST, PAID RELEASE OR IDEA",
+        lbl_name: "Your Name or Handle",
+        lbl_topic: "Topic",
+        opt_paid: "Paid Full Version of Kevin AI",
+        opt_beta: "1.0.1-beta Test Feedback / Issue",
+        opt_idea: "Feature or Loader Idea",
+        lbl_msg: "Message",
+        btn_build: "Build Message",
+        btn_copy_msg: "Copy Message",
+        prev_title: "Ready Message for Discord / Telegram",
+        prev_desc: "Copy the generated message and send it to gurbanov_abdutanker (Discord) or @progressor (Telegram).",
+        footer_rights: "Test build & personal assistant"
+      }
+    };
+
+    function getSystemTheme() {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("kevin_theme", theme);
+      const label = document.getElementById("themeLabel");
+      const icon = document.getElementById("themeIcon");
+      if (theme === "light") {
+        label.textContent = "DARK";
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        label.textContent = "LIGHT";
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+    }
+
+    function applyLang(lang) {
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.lang = lang;
+      localStorage.setItem("kevin_lang", lang);
+      document.getElementById("langLabel").textContent = lang === "ru" ? "EN" : "RU";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (DICT[lang] && DICT[lang][key]) {
+          el.textContent = DICT[lang][key];
+        }
+      });
+    }
+
+    function pulseWave() {
+      const box = document.getElementById("contactWaveBox");
+      box.classList.add("active-wave");
+      setTimeout(() => box.classList.remove("active-wave"), 1400);
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-theme");
+      applyTheme(curr === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-lang");
+      applyLang(curr === "ru" ? "en" : "ru");
+    });
+
+    document.getElementById("contactWaveBox").addEventListener("click", pulseWave);
+
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.getAttribute("data-copy-target");
+        const val = document.getElementById(id).textContent.trim();
+        const lang = document.documentElement.getAttribute("data-lang") || "ru";
+        try {
+          await navigator.clipboard.writeText(val);
+          btn.textContent = lang === "ru" ? "Скопировано" : "Copied";
+          pulseWave();
+          setTimeout(() => { btn.textContent = DICT[lang].btn_copy; }, 1400);
+        } catch (e) {
+          btn.textContent = val;
+        }
+      });
+    });
+
+    document.getElementById("msgForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim() || "Пользователь";
+      const topicSelect = document.getElementById("topicSelect");
+      const topicText = topicSelect.options[topicSelect.selectedIndex].text;
+      const body = document.getElementById("msgText").value.trim() || "Интересует Kevin AI (тест 1.0.1-beta / платная версия).";
+      const formatted = `Kevin AI // 1.0.1-beta\nОт: ${name}\nТема: ${topicText}\nСообщение: ${body}`;
+      document.getElementById("msgPreview").textContent = formatted;
+      pulseWave();
+    });
+
+    document.getElementById("copyMsgBtn").addEventListener("click", async () => {
+      const text = document.getElementById("msgPreview").textContent.trim();
+      const lang = document.documentElement.getAttribute("data-lang") || "ru";
+      const btn = document.getElementById("copyMsgBtn");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = lang === "ru" ? "Скопировано" : "Copied";
+        pulseWave();
+        setTimeout(() => { btn.textContent = DICT[lang].btn_copy_msg; }, 1400);
+      } catch (e) {
+        btn.textContent = text.slice(0, 24);
+      }
+    });
+
+    const progressBar = document.getElementById("scrollProgress");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressBar.style.width = pct + "%";
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    applyTheme(localStorage.getItem("kevin_theme") || getSystemTheme());
+    applyLang(localStorage.getItem("kevin_lang") || "ru");
+  </script>
+</body>
+</html>
